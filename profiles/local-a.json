@@ -1,0 +1,27 @@
+{
+  "name": "local-a",
+  "kind": "simulated",
+  "chainId": 1337,
+  "entryPoint": "0x4337084d9e255ff0702461cf8895ce9e3b5ff108",
+  "entryPointVersion": "0.8.0",
+  "factory": "0x48aec6dd132bceaa74b662a84a76a76649d3467b",
+  "implementation": "0xb98e2da5871109450dab32be6571ea12d5c91e35",
+  "paymaster": "0x2b8ad300783dcc087f5dd7a7122b70df38d26db4",
+  "token": {
+    "symbol": "TEST6",
+    "address": "0xcce3ed2e80a441a1e782b903cac477cb92e6269f",
+    "decimals": 6
+  },
+  "dailyLimitBaseUnits": "20000000",
+  "recipients": {
+    "shop-1": "0x5000000000000000000000000000000000000001",
+    "shop-2": "0x5000000000000000000000000000000000000002"
+  },
+  "confirmations": 1,
+  "fromBlock": 1,
+  "rpId": "localhost",
+  "origins": [
+    "http://localhost:8787"
+  ],
+  "clock": "2030-01-01T12:00:00Z fixed start, advances with blocks"
+}
