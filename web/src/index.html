@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Passkey wallet</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <p class="brand">Passkey wallet</p>
+    <p id="network" class="network"></p>
+  </header>
+  <main id="main">
+    <p id="alert" class="alert" role="alert"></p>
+    <p id="busy" class="busy" role="status"></p>
+
+    <section id="start" hidden>
+      <h1 tabindex="-1">Set up your wallet</h1>
+      <p>Your passkey stays on your device. It approves every payment you make.</p>
+      <button id="create" class="primary">Create a passkey</button>
+      <h2>Lost your device?</h2>
+      <p>Use your backup passkey. Replacing the lost one takes 24 hours.</p>
+      <button id="recover">Recover with backup passkey</button>
+    </section>
+
+    <section id="backup" hidden>
+      <h1 tabindex="-1">Add a backup passkey</h1>
+      <p>Keep it on a different device or security key. It can only replace a lost passkey, never spend.</p>
+      <p>You will create it, use it once to prove it works, then approve it with your main passkey.</p>
+      <button id="add-backup" class="primary">Add backup passkey</button>
+    </section>
+
+    <section id="home" hidden>
+      <h1 tabindex="-1">Your balance</h1>
+      <p class="balance"><span id="balance"></span> <span class="unit">TEST6</span></p>
+      <label for="allowance">Left to spend today: <strong id="left"></strong> of <span id="limit"></span></label>
+      <progress id="allowance" max="1" value="0"></progress>
+      <p class="hint">Resets at 00:00 UTC. Account <code id="account"></code></p>
+
+      <div id="recovery" class="notice" hidden>
+        <h2>Passkey replacement pending</h2>
+        <p>It can finish after <span id="ready-at"></span>. If you did not ask for this, cancel it.</p>
+        <button id="cancel-recovery">Cancel replacement</button>
+        <button id="finish-recovery">Finish replacement</button>
+      </div>
+
+      <form id="pay">
+        <h2>Pay</h2>
+        <label for="recipient">To</label>
+        <select id="recipient"></select>
+        <label for="amount">Amount in TEST6</label>
+        <input id="amount" inputmode="decimal" autocomplete="off" required>
+        <button id="review" class="primary">Review payment</button>
+      </form>
+
+      <form id="session">
+        <h2>Allow small payments without asking</h2>
+        <p>This page can then pay one shop up to a total you choose, for one hour.</p>
+        <label for="budget">Total in TEST6</label>
+        <input id="budget" inputmode="decimal" autocomplete="off" value="5.00" required>
+        <button id="grant">Review permission</button>
+      </form>
+      <div id="active-session" class="notice" hidden>
+        <h2>Permission active</h2>
+        <p id="session-text"></p>
+        <button id="session-pay">Pay 1.00 with this permission</button>
+        <button id="revoke">Review and revoke</button>
+      </div>
+
+      <div id="local-tools" class="tools" hidden>
+        <h2>Simulated network</h2>
+        <p>These controls exist only on the local test network.</p>
+        <button id="advance">Move the clock 24 hours</button>
+        <button id="refuse" aria-pressed="false">Sponsor refuses</button>
+      </div>
+    </section>
+
+    <section id="disclosure" hidden>
+      <h1 tabindex="-1">Share your membership?</h1>
+      <p>The shop would like to know that you are a member. This is optional and separate from your payment. In this test the claim is unverified.</p>
+      <button id="decline">Do not share</button>
+      <button id="share">Share membership</button>
+    </section>
+
+    <section id="approve" hidden>
+      <h1 id="approve-title" tabindex="-1">Review</h1>
+      <dl id="preview"></dl>
+      <button id="confirm" class="primary">Approve with passkey</button>
+      <button id="back">Go back</button>
+    </section>
+
+    <section id="result" hidden>
+      <h1 id="result-title" tabindex="-1"></h1>
+      <p id="result-text" role="status"></p>
+      <dl id="receipt"></dl>
+      <button id="done" class="primary">Done</button>
+    </section>
+  </main>
+</body>
+</html>

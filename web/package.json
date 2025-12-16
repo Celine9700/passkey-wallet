@@ -1,0 +1,8 @@
+{
+  "name": "passkey-wallet-web",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "tsc --noEmit -p . && node build.mjs" },
+  "dependencies": { "@passkey-wallet/sdk": "file:../sdk" },
+  "devDependencies": { "axe-core": "4.10.3", "esbuild": "0.25.12", "typescript": "5.9.3" }
+}
