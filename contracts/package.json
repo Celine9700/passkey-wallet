@@ -1,0 +1,11 @@
+{
+  "name": "passkey-wallet-contracts",
+  "private": true,
+  "type": "module",
+  "scripts": { "compile": "node compile.mjs", "check": "node compile.mjs --check" },
+  "dependencies": {
+    "@account-abstraction/contracts": "0.8.0",
+    "@openzeppelin/contracts": "5.6.1",
+    "solc": "0.8.39"
+  }
+}
