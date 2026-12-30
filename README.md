@@ -157,3 +157,9 @@ await wallet.getStatus("buy-17");                                   // after a r
 - **Fixed gas ceilings** instead of estimation. A real bundler may refuse them (`shortcut:` in `service.go`).
 - **One unresolved operation per account.** Slower, but a second payment can never race an unknown one.
 - Sessions live in page memory, so a reload drops the key. The grant stays on chain until it expires or is revoked.
+
+## License
+
+The original wallet code, contracts and SDK are licensed under the [MIT License](LICENSE).
+The bundled [EntryPoint bytecode](contracts/artifacts/EntryPoint.json) has separate terms.
+See the [third-party notices](THIRD_PARTY_NOTICES.md) for the GPLv3 license, matching source and other credits.

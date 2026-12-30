@@ -2,6 +2,7 @@
   "name": "@passkey-wallet/sdk",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "Browser SDK for the passkey smart wallet (test networks only)",
   "type": "module",
   "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },

@@ -1,6 +1,7 @@
 {
   "name": "passkey-wallet-web",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": { "build": "tsc --noEmit -p . && node build.mjs" },
   "dependencies": { "@passkey-wallet/sdk": "file:../sdk" },

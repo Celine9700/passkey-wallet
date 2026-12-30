@@ -1,6 +1,7 @@
 {
   "name": "passkey-wallet-sample",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Smallest app that uses the packaged SDK. Install the tarball from `npm pack` in ../sdk first.",
   "scripts": { "start": "node index.mjs" }
